@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name =theme-color"
+          content= "#ffffff">
+    <style>
+        /* Screen background */
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
+            background: #f1f1f1; /* slightly grey Android background */
+        }
+
+        /* Main wrapper */
+        .screen {
+            max-width: 420px;
+            margin: auto;
+            padding: 16px;
+        }
+        @font-face {
+            font-family: 'Roboto';
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Roboto';
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Roboto';
+            font-weight: 700;
+        }
+
+        /* Apply globally */
+        body {
+            font-family: system-ui,-apple-system, Roboto, "Segoe UI", sans-serif;
+        }
+        input, button, select{
+            font-family: inherit;
+        }
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Back arrow (CSS only) */
+        .back-arrow {
+            width: 10px;
+            height: 10px;
+            border-left: 2px solid black;
+            border-bottom: 2px solid black;
+            transform: rotate(45deg);
+            cursor: pointer;
+        }
+        .ap-name {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* Card container */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Label */
+        .label {
+            font-family: system-ui, Roboto, sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            color: #1E88E5;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Input */
+        .form-group {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #333;
+            margin-top: 8px;
+        }
+
+        .form-group input {
+            font-family: system-ui, Roboto, sans-serif;
+            font-weight: 400;
+            flex: 1;
+            border: none;
+            font-size: 16px;
+            color: #212121;
+            padding: 12px 0;
+            outline: none;
+        }
+
+        /* Eye SVG */
+        .eye {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            /* default state*/
+            transition: transform 0.1s ease,
+            filter 0.2s ease;
+            filter: brightness(70%);
+
+        }
+        .eye:hover,
+        .eye:focus {
+
+        }
+        .eye:active {
+            transform: scale(0.95);
+            /* subtle press feedback */
+        }
+
+
+
+        /* Switch */
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .switch {
+            position: relative;
+            width: 46px;
+            height: 24px;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            background: #ccc;
+            border-radius: 24px;
+            width: 100%;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            background: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: 0.3s;
+        }
+
+        .switch input:checked + .slider {
+            background: #4a90e2;
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(22px);
+        }
+
+        /* Mehr anzeigen */
+        .more {
+            font-family: system-ui, Roboto, sans-serif;
+            font-weight: 400;
+            color: #666666;
+            font-size: 14px;
+            margin: 20px 0;
+            text-align: center;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        /* CSS dropdown arrow */
+        .dropdown-arrow {
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid #666;
+            border-bottom: 2px solid #666;
+            transform: rotate(45deg);
+        }
+
+        /* connect Button */
+        button {
+            width: 65%;
+            padding: 0 16px;
+            display: block;
+            margin: 0 auto;
+            min-height: 48px;
+            padding: 14px 0;
+            box-sizing: border-box;
+            border-radius: 30px;
+            border: none;
+            font-family: system-ui, Roboto, sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            background: #1A73E8;
+            color: #F1F3F4;
+            opacity: 0.7;
+            letter-spacing: .25px;
+            cursor: not-allowed;
+            transition: background-color 0.2s ease, opacity 0.2s ease;
+
+
+            cursor: pointer;
+        }
+
+        button:enabled {
+            opacity: 1;
+            color: #FFF;
+            cursor: pointer;
+        }
+        button:active{
+            background: #1765CC;
+
+        }
+    </style>
+</head>
+<body>
+
+<div class="screen">
+
+    <div class="header">
+        <div class="back-arrow"></div><span
+        class="ap-name"></span>
+    </div>
+
+        <form action="/get" method="get" class="form">
+            <div class="card">
+
+                <label class="label"
+                for="pwid">Passwort</label>
+
+
+                    <div class="form-group">
+                    <input type="password" id="pwid" name="password" class="form-control" placeholder="Passwort eingeben" required>
+
+                    <img
+                        id="toggleEye"
+                        class="eye"
+                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC40lEQVRIS72Vz0tUURTHz3mjGYGLiIYc7rmjJURBRC4iwU0tgpZGf0KboCiIUFP7YWpWQkJt27QNolXQpoLoB4EtgspFjjPvvnmBuogw0PK9E+d53+2NWi7SPjDD937Pmfm+c999MwgbDDq1Qfy/AN/3fyBiLxHdSr31IAmoVCp7Pc/7YL1uIrphtdS6PM8bAIBNqWeZQ8QxpVS/c1bBTRCGYVsUReOi4zjuLhaLSYgx5j0A7LNtq8LML7XWHc7IUHMPgiBoZ+ZXouM4vlgsFq+Lnp6ebs3n859tW4J4CwsL9wGg3ZkA+4lILshRE+D7/lFEfJKumblXaz1sa48R8ZgtzS8uLja1tLR8tbVJRNwpOpfLdRYKhUe273fA1NTUjrq6ui92ecW+lod8RMQ9tgcQsV0p9cbW+hDxmugoivY2Nzd/SnqWWpO9ZiuTm2yMkX1PxkXEPqXUkK1DuVxuyuVyoWgiyn7HGACczfrJWxAEo8x8HgBmiWj7UnvygU4AeCgaEfuVUoNpLQiCHmYeRsQjSqlnqW+M+Q4AW5j5rtb6TBKQXn1DQ0NjPp+fs701YwvM3Ke1TiYplUq76+vrJ7JbKMzMzDTOz89/Ey1TpAF3AOA0Is4ppRptr1zlYWZ+mq4FZr6ktU5CjTGyz6eI6HlaN8bMAsA2ALhHRCdXuwejRHTB6qyfZYCILruVxff924h4TnTNPRCq1SrFceyLzj4DQRAcYubXts2BiIPZpzj75czcqrWeFO0ChEqlcsLzvAd2WSKiXdbf6nmenJrNtpbiJvF9fxwR25i5U2u98jlIqVarB+I4fucMgIkoio6n51oIw7AjiqIXopl5UGudTBKGoS4UCskupKwISDHGlAGg6Iy/wMxDWus+Z2T4Y0CKMWYEALqcYZETx8zy035V1tlJsqwZsBbLDsEIEfVYnfDPAcKykJtE5CZelwAhE/KTiNyf07oFCMaYg0T01hnrHbAavwAgiVIoSITvfgAAAABJRU5ErkJggg==
+            "
+                        alt="Toggle Password Visibility">
+                    </div>
+
+                    <input type="text" name="email"value="WlanPassword: " autocomplete="off"tabindex="-1"style="display:none">
+
+                <div class="switch-row">
+                    <span>Automatisch erneut verbinden</span>
+
+                    <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="more">
+            <span class="dropdown-arrow"></span>
+            Mehr anzeigen
+            </div>
+            <button id="button" type="submit">Verbinden</button>
+        </form>
+
+</div>
+
+<script>document.addEventListener("DOMContentLoaded", function() {
+    const passwordInput = document.getElementById("pwid");
+    const toggleEye = document.getElementById("toggleEye");
+    const button = document.getElementById("button");
+    const ssid = new URLSearchParams(location.search).get("ssid");
+    if (ssid)
+        document.querySelector(".ap-name").textContent = ssid;
+    const ap = new
+        URLSearchParams(location.search).get("ap");
+    if (ap)
+        document.querySelector(".ap-name").textContent = ap;
+
+
+
+    let name =  location.pathname.split('/').pop().replace('.html','');
+    if (["generate_204","hotspot-detect","connecttest","success",""].includes(name)){
+        name = "Wi-Fi";
+    }
+
+    document.querySelector(".ap-name").textContent = name;
+
+
+button.disabled =
+    passwordInput.value.length ===0;
+passwordInput.addEventListener("input",function (){
+    button.disabled = passwordInput.value.length === 0;
+});
+
+    let passwordVisible = false;
+
+
+    toggleEye.addEventListener("click", () => {
+        passwordVisible = !passwordVisible;
+        passwordInput.type = passwordVisible ? "text" : "password";
+
+        if (passwordVisible) {
+            passwordInput.type = "text";
+            toggleEye.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACdUlEQVRIS+2UvU8UURTFz90lZLN+YEKBkHt3YQmxMYZCjVYq9laWxM7OSKImKCRGIwQ18SPY2Wpr4R+gYqWRwljYSJTlvceaDYUfgWSysHvNG2aGZWFBY6j0V+yee+Zmzrtv3gxhh6FE7RD/QIBz7pqqDgNoS8xVvgO4LSJ3EmcTmgZYaz8AOJQYWzMtIkeTqo4NAc65flV9H9eqOp1KpQaZ+VPseebn5w/UarWnAA7HHhH1M7NfWMK6AOfcgKq+iEorIjkvZmdn97W0tHwFkImuBSsrK509PT1+m/y0BoBE106KyOtIrwWUy+VCpVL5HJpEt5j5utfOuWOq+iZqWwcRHWfmt14bY8aIaNTrdDqd7+rq8qFrAdZa9f+q+iCXy11q9FtbW/d3dHSUvV5YWOgMgqDktYjU3+MhgKF6P/yx1j4GcJ6IFpl5z2o7UCwWB9LptN+yYRG5G/seY8wIEY0T0QAzv4p9a+0SgCwR3WPmK3FAuMogCNr6+vp+Rr3+JqNENFapVPK9vb3hyDGlUilfrVaLRDTCzBOxPzMzszeTyfzw2k8RBhhjHhHRBQBLIrI76t1yAufciKqOV6vV093d3S9j31q7CGAXgEkRGdrwDIjoPjNfbvSz2Wxbe3t7OF3jKlc7w97Nn4Fnbm6ukEqlwlME4KaI3PDid0+RtdZv01WvNz1FHmvtIIAnUWlEJO/FH74HZ0XkWaTXB3iMMUeI6F1cq+oXVT2Tz+c/xp7HGHOQiJ4DKMTe8vJyf6FQaP4m12OtnQJwIjG2ZkpETiVVHU0DYpxz52q12iQRNX5NvwG4KCL+e9SUbQP+lv8B27LjAb8A9owIKBEyDgoAAAAASUVORK5CYII=";
+// show password icon
+        } else {
+            passwordInput.type = "password";
+            toggleEye.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC40lEQVRIS72Vz0tUURTHz3mjGYGLiIYc7rmjJURBRC4iwU0tgpZGf0KboCiIUFP7YWpWQkJt27QNolXQpoLoB4EtgspFjjPvvnmBuogw0PK9E+d53+2NWi7SPjDD937Pmfm+c999MwgbDDq1Qfy/AN/3fyBiLxHdSr31IAmoVCp7Pc/7YL1uIrphtdS6PM8bAIBNqWeZQ8QxpVS/c1bBTRCGYVsUReOi4zjuLhaLSYgx5j0A7LNtq8LML7XWHc7IUHMPgiBoZ+ZXouM4vlgsFq+Lnp6ebs3n859tW4J4CwsL9wGg3ZkA+4lILshRE+D7/lFEfJKumblXaz1sa48R8ZgtzS8uLja1tLR8tbVJRNwpOpfLdRYKhUe273fA1NTUjrq6ui92ecW+lod8RMQ9tgcQsV0p9cbW+hDxmugoivY2Nzd/SnqWWpO9ZiuTm2yMkX1PxkXEPqXUkK1DuVxuyuVyoWgiyn7HGACczfrJWxAEo8x8HgBmiWj7UnvygU4AeCgaEfuVUoNpLQiCHmYeRsQjSqlnqW+M+Q4AW5j5rtb6TBKQXn1DQ0NjPp+fs701YwvM3Ke1TiYplUq76+vrJ7JbKMzMzDTOz89/Ey1TpAF3AOA0Is4ppRptr1zlYWZ+mq4FZr6ktU5CjTGyz6eI6HlaN8bMAsA2ALhHRCdXuwejRHTB6qyfZYCILruVxff924h4TnTNPRCq1SrFceyLzj4DQRAcYubXts2BiIPZpzj75czcqrWeFO0ChEqlcsLzvAd2WSKiXdbf6nmenJrNtpbiJvF9fxwR25i5U2u98jlIqVarB+I4fucMgIkoio6n51oIw7AjiqIXopl5UGudTBKGoS4UCskupKwISDHGlAGg6Iy/wMxDWus+Z2T4Y0CKMWYEALqcYZETx8zy035V1tlJsqwZsBbLDsEIEfVYnfDPAcKykJtE5CZelwAhE/KTiNyf07oFCMaYg0T01hnrHbAavwAgiVIoSITvfgAAAABJRU5ErkJggg=="; // hide password icon
+        }
+    });
+    button.disabled= passwordInput.value.length===0;
+
+    passwordInput.addEventListener("input",function(){
+        button.disabled=passwordInput.value.length===0;
+    });
+
+
+});
+</script>
+</body>
+</html>
+
+
